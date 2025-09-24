@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guida: Crea e Pubblica una WebApp con GitHub</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#2575fc">
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+    header {
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(6px);
+      color: white;
+      padding: 1.5rem;
+      text-align: center;
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+    .container {
+      display: flex;
+      min-height: 100vh;
+    }
+    nav {
+      width: 260px;
+      background: rgba(255,255,255,0.9);
+      padding: 1.5rem;
+      box-shadow: 2px 0 10px rgba(0,0,0,0.15);
+    }
+    nav button {
+      display: block;
+      width: 100%;
+      margin-bottom: 12px;
+      padding: 12px;
+      border: none;
+      background: linear-gradient(135deg, #ff7eb3, #ff758c);
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.3s;
+    }
+    nav button:hover {
+      transform: scale(1.05);
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    }
+    main {
+      flex: 1;
+      padding: 2rem;
+      background: rgba(255,255,255,0.9);
+      overflow-y: auto;
+    }
+    .section {
+      display: none;
+      animation: fadeIn 0.4s ease-in-out;
+    }
+    .section.active {
+      display: block;
+    }
+    h2 {
+      color: #2575fc;
+      margin-top: 0;
+    }
+    code, pre {
+      background: #f1f3f5;
+      padding: 10px;
+      border-radius: 8px;
+      display: block;
+      margin: 12px 0;
+      font-size: 14px;
+    }
+    ul, p, ol {
+      line-height: 1.6;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    📘 Guida per Principianti: Creare e Pubblicare una WebApp su GitHub
+  </header>
+  <div class="container">
+    <nav>
+      <button onclick="showSection('step1')">1️⃣ Creare il file index.html</button>
+      <button onclick="showSection('step2')">2️⃣ Registrarsi su GitHub</button>
+      <button onclick="showSection('step3')">3️⃣ Creare un repository</button>
+      <button onclick="showSection('step4')">4️⃣ Caricare il file</button>
+      <button onclick="showSection('step5')">5️⃣ Attivare GitHub Pages</button>
+      <button onclick="showSection('step6')">6️⃣ Ottenere il link del sito</button>
+      <button onclick="showSection('step7')">💡 Come usare l'IA per creare il codice</button>
+      <button onclick="showSection('step8')">📱 Rendere la WebApp installabile</button>
+    </nav>
+    <main>
+      <div id="step1" class="section active">
+        <h2>1️⃣ Creare il file index.html</h2>
+        <p>Il <b>file index.html</b> è la base di ogni sito web. Ecco cosa devi fare:</p>
+        <ol>
+          <li>Apri un programma di scrittura semplice (consigliato: <b>Notepad</b> su Windows o <b>TextEdit</b> su Mac).</li>
+          <li>Chiedi a un'intelligenza artificiale di generarti il codice HTML di una semplice pagina web (vedi istruzioni nella sezione finale).</li>
+          <li>Copia e incolla il codice fornito dall’IA dentro il file.</li>
+          <li>Salva il file con il nome esatto: <b>index.html</b>.</li>
+        </ol>
+      </div>
+      <div id="step2" class="section">
+        <h2>2️⃣ Registrarsi su GitHub</h2>
+        <p>GitHub è la piattaforma che useremo per pubblicare il sito.</p>
+        <ul>
+          <li>Vai su <a href="https://github.com" target="_blank">github.com</a>.</li>
+          <li>Clicca su <b>Sign up</b>.</li>
+          <li>Inserisci email, password e nome utente.</li>
+          <li>Conferma la registrazione cliccando sul link ricevuto via email.</li>
+        </ul>
+      </div>
+      <div id="step3" class="section">
+        <h2>3️⃣ Creare un repository</h2>
+        <p>Un repository è una “cartella online” dove metteremo i file del sito.</p>
+        <ul>
+          <li>Accedi a GitHub.</li>
+          <li>Clicca sul pulsante verde <b>New</b> (nuovo repository).</li>
+          <li>Dai un nome semplice (es. <code>mia-webapp</code>).</li>
+          <li>Seleziona l’opzione <b>Public</b>.</li>
+          <li>Clicca su <b>Create repository</b>.</li>
+        </ul>
+      </div>
+      <div id="step4" class="section">
+        <h2>4️⃣ Caricare il file</h2>
+        <p>Ora devi mettere il file <b>index.html</b> dentro il tuo repository.</p>
+        <ul>
+          <li>Dentro il repository, clicca su <b>Add file → Upload files</b>.</li>
+          <li>Trascina il file <b>index.html</b> o selezionalo dal tuo computer.</li>
+          <li>Scorri in basso e clicca su <b>Commit changes</b> per salvare.</li>
+        </ul>
+      </div>
+      <div id="step5" class="section">
+        <h2>5️⃣ Attivare GitHub Pages</h2>
+        <p>Per trasformare il file in un sito pubblico:</p>
+        <ul>
+          <li>Vai su <b>Settings</b> del repository.</li>
+          <li>Trova la sezione <b>Pages</b>.</li>
+          <li>Alla voce <b>Source</b>, scegli il branch <b>main</b> e la cartella <b>/root</b>.</li>
+          <li>Clicca su <b>Save</b>.</li>
+        </ul>
+        <p>Dopo qualche minuto apparirà un link del tipo:</p>
+        <pre><code>https://tuo-nome.github.io/mia-webapp/</code></pre>
+      </div>
+      <div id="step6" class="section">
+        <h2>6️⃣ Ottenere il link del sito</h2>
+        <p>Il tuo sito è ora online! 🎉</p>
+        <ul>
+          <li>Trova il link generato da GitHub Pages.</li>
+          <li>Aprilo nel browser per vedere la tua pagina.</li>
+          <li>Condividilo con studenti e colleghi.</li>
+        </ul>
+        <p><b>Complimenti!</b> Hai appena pubblicato il tuo primo sito web.</p>
+      </div>
+      <div id="step7" class="section">
+        <h2>💡 Come usare l'IA per creare il codice HTML</h2>
+        <p>Se non sai programmare, puoi chiedere a un'intelligenza artificiale (come ChatGPT o strumenti simili) di creare per te il codice della tua pagina web.</p>
+        <p>Ecco alcune istruzioni semplici che puoi dare all’IA:</p>
+        <ul>
+          <li><b>Per una pagina semplice:</b> “Crea un file HTML con un titolo, un paragrafo e uno sfondo colorato”.</li>
+          <li><b>Per inserire immagini:</b> “Scrivi il codice HTML di una pagina con un’immagine al centro e una scritta sotto”.</li>
+          <li><b>Per un menu:</b> “Genera il codice HTML di una pagina con un menu in alto con tre pulsanti”.</li>
+          <li><b>Per una lezione:</b> “Scrivi il codice HTML di una pagina educativa che mostri un titolo, un testo esplicativo e una lista puntata”.</li>
+        </ul>
+        <p>L’IA ti darà del codice HTML. Copialo e incollalo nel tuo file <b>index.html</b>, poi segui i passaggi di questa guida per pubblicarlo.</p>
+      </div>
+      <div id="step8" class="section">
+        <h2>📱 Rendere la WebApp installabile (PWA)</h2>
+        <p>Vuoi che la tua webapp possa essere installata sullo smartphone come un’app vera? Ecco i passaggi:</p>
+        <ol>
+          <li><b>Crea un file manifest.json</b> con le informazioni sull’app (nome, icone, colori).</li>
+          <li><b>Crea due icone</b>: una da 192x192 pixel e una da 512x512 pixel, chiamate <code>icon-192.png</code> e <code>icon-512.png</code>.</li>
+          <li><b>Aggiungi un service worker</b> (file <code>service-worker.js</code>) per permettere la modalità offline.</li>
+          <li><b>Registra il service worker</b> nel file <code>index.html</code> con questo codice:</li>
+        </ol>
+        <pre><code>&lt;script&gt;
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('service-worker.js')
+    .then(() =&gt; console.log("Service Worker registrato!"));
+}
+&lt;/script&gt;</code></pre>
+        <p>Con Android/Chrome vedrai un pulsante per installare la WebApp come un’app vera. Su iPhone/iPad invece Apple richiede ancora di aggiungerla manualmente alla schermata Home.</p>
+      </div>
+    </main>
+  </div>
+  <script>
+    function showSection(id) {
+      document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+    // Service Worker
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('service-worker.js')
+        .then(() => console.log("Service Worker registrato!"));
+    }
+    // Installazione PWA
+    let deferredPrompt;
+    const installBtn = document.createElement("button");
+    installBtn.innerText = "📲 Installa la WebApp";
+    installBtn.style.position = "fixed";
+    installBtn.style.bottom = "20px";
+    installBtn.style.right = "20px";
+    installBtn.style.padding = "12px 16px";
+    installBtn.style.background = "#2575fc";
+    installBtn.style.color = "white";
+    installBtn.style.fontSize = "16px";
+    installBtn.style.border = "none";
+    installBtn.style.borderRadius = "10px";
+    installBtn.style.cursor = "pointer";
+    installBtn.style.display = "none";
+    document.body.appendChild(installBtn);
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBtn.style.display = "block";
+    });
+
+    installBtn.addEventListener('click', async () => {
+      installBtn.style.display = "none";
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+        console.log(`Installazione: ${outcome}`);
+        deferredPrompt = null;
+      }
+    });
+  </script>
+</body>
+</html>
